@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Video Calling App</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login/Register Section -->
+        <div id="auth-section" class="section">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" id="login-tab">Login</button>
+                    <button class="tab-btn" id="register-tab">Register</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <h2>Welcome Back!</h2>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="login-email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Login</button>
+                    <div class="auth-divider">
+                        <span>or</span>
+                    </div>
+                    <button type="button" class="google-btn" id="google-login">
+                        <i class="fab fa-google"></i>
+                        Continue with Google
+                    </button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form">
+                    <h2>Create Account</h2>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="register-name" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="register-email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="register-password" placeholder="Password" required minlength="6">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="register-confirm-password" placeholder="Confirm Password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Users Section -->
+        <div id="users-section" class="section hidden">
+            <div class="header">
+                <div class="user-profile">
+                    <div class="user-avatar-large" id="user-avatar"></div>
+                    <div class="user-info">
+                        <h3 id="display-name"></h3>
+                        <span class="user-email" id="display-email"></span>
+                    </div>
+                </div>
+                <button id="logout-btn" class="secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-users" placeholder="Search users...">
+            </div>
+            
+            <h3>Online Users</h3>
+            <div id="users-list"></div>
+        </div>
+
+        <!-- Call Section -->
+        <div id="call-section" class="section hidden">
+            <div class="call-header">
+                <div class="call-user-info">
+                    <button id="back-to-users" class="icon-btn">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="call-user-details">
+                        <h3 id="call-status"></h3>
+                        <span id="call-duration">00:00</span>
+                    </div>
+                </div>
+                <div class="call-actions">
+                    <button id="toggle-video-btn" class="action-btn active">
+                        <i class="fas fa-video"></i>
+                    </button>
+                    <button id="toggle-audio-btn" class="action-btn active">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button id="end-call-btn" class="danger">
+                        <i class="fas fa-phone-slash"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="video-grid">
+                <div class="video-wrapper">
+                    <video id="local-video" autoplay playsinline muted></video>
+                    <div class="video-label" id="local-label"></div>
+                </div>
+                <div class="video-wrapper">
+                    <video id="remote-video" autoplay playsinline></video>
+                    <div class="video-label" id="remote-label"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Incoming Call Modal -->
+        <div id="incoming-call-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="caller-avatar">
+                    <i class="fas fa-phone-ring"></i>
+                </div>
+                <h3>Incoming Call</h3>
+                <p id="caller-info"></p>
+                <div class="modal-buttons">
+                    <button id="accept-call-btn" class="success">
+                        <i class="fas fa-phone-alt"></i> Accept
+                    </button>
+                    <button id="reject-call-btn" class="danger">
+                        <i class="fas fa-phone-slash"></i> Reject
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call Notification -->
+        <div id="call-notification" class="notification hidden"></div>
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
